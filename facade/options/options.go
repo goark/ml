@@ -3,11 +3,13 @@ package options
 import (
 	"context"
 	"io"
+	"strings"
 
 	"github.com/goark/errs"
 	"github.com/goark/ml/ecode"
 	"github.com/goark/ml/facade/history"
 	"github.com/goark/ml/makelink"
+	"github.com/goark/webinfo"
 )
 
 // Options holds settings for link generation.
@@ -22,6 +24,9 @@ type Options struct {
 func New(s makelink.Style, hist *history.HistoryFile, userAgent string, forceHTTP11 bool) *Options {
 	if hist == nil {
 		hist = history.NewFile(0, "")
+	}
+	if userAgent == "" {
+		userAgent = strings.Join([]string{webinfo.DefaultUserAgent(), "ml/1.0 (+https://github.com/goark/ml)"}, " ")
 	}
 	return &Options{linkStyle: s, hist: hist, userAgent: userAgent, forceHTTP11: forceHTTP11}
 }
